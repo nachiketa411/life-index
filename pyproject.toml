@@ -9,6 +9,8 @@ authors = [
 requires-python = ">=3.12"
 dependencies = [
     "pyyaml>=6.0.5",
+    "qdrant-client>=1.21.0",
+    "sentence-transformers>=6.3.0",
 ]
 
 [project.scripts]
