@@ -1,0 +1,82 @@
+# Test questions for the sample data. "evidence" is copied word for word from the
+# source file, so a script can check whether the right chunk was retrieved.
+as_of: 2026-12-30
+questions:
+  - id: q01
+    type: single-fact
+    question: Why did I choose Cassandra for my job scheduler?
+    answer: The workload is mostly writes, reads look up jobs by time bucket, no joins were needed, and adding nodes was simpler than sharding a relational database.
+    sources:
+      - file: projects/job-scheduler.md
+        evidence: I chose Cassandra because the workload is mostly writes
+  - id: q02
+    type: single-fact
+    question: What projects did I work on at university?
+    answer: A replicated key-value store using Raft, and a search engine for the campus library catalogue.
+    sources:
+      - file: education/university.md
+        evidence: My main project was a replicated key-value store
+  - id: q03
+    type: different-wording
+    question: Which experiences show that I can lead people?
+    answer: Leading the incident review across three teams at Fernway, and mentoring two junior engineers.
+    sources:
+      - file: career/fernway.md
+        evidence: I led the incident review across three teams
+      - file: career/fernway.md
+        evidence: I mentored two junior engineers
+  - id: q04
+    type: current-fact
+    question: Where do I live now?
+    answer: Portland, since September 2026. Not Denver, which was true until August 2026.
+    sources:
+      - file: personal/about-me.md
+        evidence: I moved to Portland in September 2026
+  - id: q05
+    type: past-fact
+    question: Where was I living in 2024?
+    answer: Denver, in a shared house with two friends.
+    sources:
+      - file: personal/about-me-2024.md
+        evidence: I live in Denver
+  - id: q06
+    type: several-sources
+    question: What is the main database in each of my projects, and why did I pick it?
+    answer: Cassandra for the job scheduler, because it is write-heavy with lookups by time. SQLite for the recipe app, because it has one user and needs no server.
+    sources:
+      - file: projects/job-scheduler.md
+        evidence: I chose Cassandra because
+      - file: projects/recipe-box.md
+        evidence: I chose SQLite because
+  - id: q07
+    type: several-chunks
+    question: Which companies did I interview with in 2026, and what happened at each?
+    answer: Rejected by Quillstone after the design round, withdrew from Harbor Nine, and received an offer from Brightloom.
+    sources:
+      - file: job-search/interviews-2026.md
+        evidence: I was rejected after the system design round
+      - file: job-search/interviews-2026.md
+        evidence: I withdrew after the second round
+      - file: job-search/interviews-2026.md
+        evidence: I received an offer
+  - id: q08
+    type: change-over-time
+    question: How has my view of consistency in distributed systems changed?
+    answer: In 2022 I thought strong consistency was always right. By 2026 I start from what users would notice, and accept eventual consistency for most features.
+    sources:
+      - file: learning/distributed-systems.md
+        evidence: I thought strong consistency was always the right choice
+      - file: learning/distributed-systems.md
+        evidence: eventual consistency is good enough
+  - id: q09
+    type: date-filter
+    question: What personal milestone did I reach in October 2026?
+    answer: I played the cello in front of other people for the first time, at a recital in Portland.
+    sources:
+      - file: journal/2026-10-11.md
+        evidence: I played the cello in front of other people for the first time
+  - id: q10
+    type: unanswerable
+    question: What salary did Brightloom offer me?
+    answer: I don't know. The notes mention the offer but not the salary.
+    sources: []
