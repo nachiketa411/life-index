@@ -3,7 +3,14 @@ from dataclasses import asdict
 from datetime import date
 
 from qdrant_client import QdrantClient
-from qdrant_client.models import VectorParams, Distance, PointStruct
+from qdrant_client.models import (
+    DatetimeRange,
+    Distance,
+    FieldCondition,
+    Filter,
+    PointStruct,
+    VectorParams,
+)
 
 from life_index.chunker import text_to_embed
 from life_index.embeddings import EmbeddingModel
@@ -36,6 +43,20 @@ def from_payload(payload: dict) -> Chunk:
     if values["valid_until"] is not None:
         values["valid_until"] = date.fromisoformat(values["valid_until"])
     return Chunk(**values)
+
+
+def build_date_filter(date_from: date | None, date_to: date | None) -> Filter | None:
+    """Return a filter for chunks dated in this period, both days included."""
+    if date_from is None and date_to is None:  # 1. no dates given: nothing to filter
+        return None
+    return Filter(
+        must=[
+            FieldCondition(
+                key="date",  # 2. which payload field?
+                range=DatetimeRange(gte=date_from, lte=date_to),  # 3. from and to
+            )
+        ]
+    )
 
 
 def create_collection(client: QdrantClient, name: str, model: EmbeddingModel) -> None:
@@ -77,7 +98,15 @@ def add_chunks(client: QdrantClient, name: str, model: EmbeddingModel, chunks: l
     )
 
 
-def search(client: QdrantClient, name: str, model: EmbeddingModel, question: str, limit: int = 5) -> list[SearchResult]:
+def search(
+        client: QdrantClient,
+        name: str,
+        model: EmbeddingModel,
+        question: str,
+        limit: int = 5,
+        date_from: date | None = None,
+        date_to: date | None = None,
+) -> list[SearchResult]:
     """Return the chunks closest in meaning to the question, the best first."""
     question_vector = embed_texts(model, [question])[0]
 
@@ -87,6 +116,7 @@ def search(client: QdrantClient, name: str, model: EmbeddingModel, question: str
         query=question_vector,
         limit=limit,
         with_payload=True,
+        query_filter=build_date_filter(date_from, date_to)
     )
     res = []
     for point in response.points:

@@ -72,6 +72,8 @@ questions:
     type: date-filter
     question: What personal milestone did I reach in October 2026?
     answer: I played the cello in front of other people for the first time, at a recital in Portland.
+    date_from: 2026-10-01
+    date_to: 2026-10-31
     sources:
       - file: journal/2026-10-11.md
         evidence: I played the cello in front of other people for the first time

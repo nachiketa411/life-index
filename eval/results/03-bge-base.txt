@@ -1,0 +1,26 @@
+﻿     rank 1: I chose Cassandra because the workload is mostly writes
+OK  q01
+     rank 1: My main project was a replicated key-value store
+OK  q02
+     rank 5: I led the incident review across three teams
+     rank 1: I mentored two junior engineers
+OK  q03
+     rank 1: I moved to Portland in September 2026
+OK  q04
+     rank 1: I live in Denver
+OK  q05
+     rank 3: I chose Cassandra because
+     rank 1: I chose SQLite because
+OK  q06
+     rank 2: I was rejected after the system design round
+     rank 4: I withdrew after the second round
+     rank 1: I received an offer
+OK  q07
+     rank 2: I thought strong consistency was always the right choice
+     rank 1: eventual consistency is good enough
+OK  q08
+     rank 1: I played the cello in front of other people for the first time
+OK  q09
+
+Found all the evidence for 9 of 9 questions
+Recall@5: 14 of 14 pieces of evidence

@@ -1,4 +1,5 @@
 import json
+from dataclasses import replace
 from datetime import date
 from uuid import UUID
 
@@ -144,3 +145,21 @@ def test_search_also_uses_the_heading(client, model):
 def test_search_respects_the_limit(client, model):
     add_chunks(client, "test", model, CHUNKS)
     assert len(search(client, "test", model, "redis", limit=2)) == 2
+
+
+def test_search_keeps_only_chunks_inside_the_dates():
+    client = QdrantClient(":memory:")
+    model = FakeModel()
+    create_collection(client, "dates", model)
+    add_chunks(client, "dates", model, [
+        replace(CHUNKS[0], date=date(2026, 9, 30)),
+        replace(CHUNKS[1], date=date(2026, 10, 1)),
+        replace(CHUNKS[2], date=date(2026, 10, 31)),
+    ])
+
+    results = search(
+        client, "dates", model, "cassandra",
+        date_from=date(2026, 10, 1), date_to=date(2026, 10, 31),
+    )
+
+    assert {r.chunk.id for r in results} == {"note#1", "note#2"}
