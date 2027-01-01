@@ -47,7 +47,9 @@ for question in data["questions"]:
         name=COLLECTION_NAME,
         model=model,
         question=question["question"],
-        limit=100
+        limit=100,
+        date_from=question.get("date_from"),
+        date_to=question.get("date_to"),
     )
     missing = []
 
