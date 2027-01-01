@@ -34,3 +34,8 @@ class Chunk:
     valid_until: date | None = None
     sensitivity: str | None = None
     tags: list[str] = field(default_factory=list)
+
+@dataclass(frozen=True)
+class SearchResult:
+    chunk: Chunk
+    score: float  # cosine similarity: higher means closer in meaning
